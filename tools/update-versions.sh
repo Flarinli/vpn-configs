@@ -4,7 +4,7 @@
 # только то, что совпало с этими суммами.
 #
 #   tools/update-versions.sh                       # пересчитать суммы для текущих версий
-#   tools/update-versions.sh 1.12.25 26.9.9        # сменить версии (sing-box, xray)
+#   tools/update-versions.sh 1.14.7 26.11.9 2.14.2 3.15 # сменить версии (sing-box, xray, WinSW, Python)
 #   tools/update-versions.sh --check               # только сверить суммы (CI), код 1 при расхождении
 # shellcheck source-path=SCRIPTDIR/..
 set -euo pipefail
@@ -14,6 +14,8 @@ if [[ ${1:-} == --check ]]; then CHECK=1; shift; fi
 . "$ROOT/versions.env"
 SINGBOX_VERSION="${1:-$SINGBOX_VERSION}"
 XRAY_VERSION="${2:-$XRAY_VERSION}"
+WINSW_VERSION="${3:-$WINSW_VERSION}"
+UV_PYTHON_VERSION="${4:-$UV_PYTHON_VERSION}"
 
 WORK=$(mktemp -d)
 trap 'rm -rf "$WORK"' EXIT
