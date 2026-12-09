@@ -266,7 +266,7 @@ find_system_python() {
     done
     return 1
   fi
-  for c in ${PYTHON_BIN:-} python3 python3.13 python3.12 python3.11 python3.10 python3.9 python3.8; do
+  for c in ${PYTHON_BIN:-} python3 python3.15 python3.14 python3.13 python3.12 python3.11 python3.10 python3.9 python3.8; do
     p="$(command -v "$c" 2>/dev/null)" || continue
     # macOS без Command Line Tools: /usr/bin/python3 — заглушка, открывающая диалог установки
     if [[ $OS == darwin && $p == /usr/bin/python3 ]] && ! xcode-select -p >/dev/null 2>&1; then continue; fi
@@ -281,8 +281,8 @@ find_system_python() {
 
 win_install_python() {  # Python для Windows — официальный установщик через winget
   have winget || die "Python ≥ 3.8 не найден и winget недоступен — установите Python с python.org и повторите"
-  log "установка Python 3.12 через winget"
-  winget install -e --id Python.Python.3.12 --silent --accept-package-agreements \
+  log "установка Python $UV_PYTHON_VERSION через winget"
+  winget install -e --id "Python.Python.$UV_PYTHON_VERSION" --silent --accept-package-agreements \
     --accept-source-agreements || die "winget не смог установить Python"
   find_system_python || die "Python установлен, но не найден — откройте новый терминал и повторите"
 }
